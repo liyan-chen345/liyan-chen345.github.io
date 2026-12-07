@@ -1,0 +1,61 @@
+---
+layout: base.njk
+---
+{% from "macros.njk" import paperList, postList %}
+<section id="about-me" class="row intro">
+  <figure>
+    <img src="/assets/LiyanChen.jpg" width="600" height="600" alt="Liyan Chen">
+  </figure>
+  <div>
+    <p>I am a second-year PhD student in computer science at MIT, where I am fortunate to be advised by <a href="{{ people['Yael Tauman Kalai'] }}">Yael Tauman Kalai</a> and <a href="{{ people['Vinod Vaikuntanathan'] }}">Vinod Vaikuntanathan</a>. I am broadly interested in cryptography and AI safety.</p>
+    <p>Before MIT, I received my bachelor’s degree in computer science from the Yao Class at Tsinghua University.</p>
+    <p><a href="{{ ('mailto:' + site.email) | obscure | safe }}">{{ site.email | obscure | safe }}</a></p>
+  </div>
+</section>
+
+{% if collections.posts | length %}
+<section>
+  <h2>Recent Posts</h2>
+  {{ postList(collections.posts | newest(3)) }}
+</section>
+{% endif %}
+
+<section id="publications">
+  <div class="heading">
+    <h2>Selected Works</h2>
+    <a href="{{ site.scholar }}">Complete list on Google Scholar</a>
+  </div>
+  {{ paperList(publications.published, people) }}
+</section>
+
+<section id="submitted">
+  <h2>Under Submission</h2>
+  {{ paperList(publications.submitted, people) }}
+</section>
+
+<section id="talks">
+  <h2>Selected Talks</h2>
+  <ul class="entries">
+    {% for talk in talks %}
+    <li class="row">
+      <p class="label">{% for date, place in talk.given %}{% if loop.first %}{{ date }}{% endif %}{% endfor %}</p>
+      <div>
+        <h3>{{ talk.title }}</h3>
+        {% for date, place in talk.given %}<p class="detail">{{ place }}{% if not loop.first %}, {{ date }}{% endif %}</p>{% endfor %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section id="awards">
+  <h2>Selected Awards</h2>
+  <ul class="entries">
+    {% for award in awards %}
+    <li class="row">
+      <p class="label">{{ award.year }}</p>
+      <div><h3>{{ award.title }}</h3></div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>

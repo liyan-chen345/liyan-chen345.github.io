@@ -1,0 +1,67 @@
+# Papers appear on the home page in this order. The title links to the first entry in "links".
+
+published:
+  - title: "How to Avoid Debate: Scalable AI Safety via Doubly-Efficient Interactive Proofs"
+    with: [Yael Tauman Kalai, Zoe Xi]
+    venue: ICML 2026
+    links:
+      arXiv: https://arxiv.org/abs/2607.03561
+      PMLR: https://proceedings.mlr.press/v306/chen26bc.html
+
+  - title: Order-Competitive Ratio
+    with: [Tomer Ezra, Michal Feldman, Nick Gravin, Nuozhou Sun, Zhihao Gavin Tang]
+    venue: SICOMP 2026
+    links:
+      "SIAM Journal on Computing 55(2)": https://doi.org/10.1137/24M1708917
+
+  - title: On the Impossibility of SNARGs with Short CRS
+    subtitle: "(or: Revisiting Gentry–Wichs Barrier in the Non-adaptive Setting)"
+    with: [Zhengzhong Jin]
+    venue: FOCS 2025
+    links:
+      ePrint: https://eprint.iacr.org/2026/1144
+      IEEE: https://doi.org/10.1109/FOCS63196.2025.00092
+
+  - title: Succinct Non-interactive Arguments of Proximity
+    with: [Zhengzhong Jin, Daniel Wichs]
+    venue: STOC 2025
+    links:
+      ePrint: https://eprint.iacr.org/2026/184
+      ACM: https://doi.org/10.1145/3717823.3718172
+
+  # Not shown on the site:
+  # - title: Fiat-Shamir for Bounded-Depth Adversaries
+  #   with: [Yilei Chen, Zikuan Huang, Nuozhou Sun, Tianqi Yang, Yiding Zhang]
+  #   venue: ITC 2026
+  #   links:
+  #     ePrint: https://eprint.iacr.org/2024/256
+  #
+  # - title: Unambiguous SNARGs for P from LWE with Applications to PPAD Hardness
+  #   with: [Cody Freitag, Zhengzhong Jin, Daniel Wichs]
+  #   venue: STOC 2025
+  #   links:
+  #     ePrint: https://eprint.iacr.org/2025/1913
+  #
+  # - title: "Setting Targets is All You Need: Improved Order Competitive Ratio for Online Selection"
+  #   with: [Nuozhou Sun, Zhihao Gavin Tang]
+  #   venue: EC 2024
+  #   links:
+  #     arXiv: https://arxiv.org/abs/2406.15192
+
+submitted:
+  - title: SNARGs for Oracle-Aided Circuits
+    subtitle: "(or, Non-Interactive Proofs for AI Oversight)"
+    with: [Abhishek Jain, Jiatu Li, Omer Paneth]
+
+  - title: Cryptography from Dream Compression
+    with: [Abhishek Jain, Jiatu Li, Lawrence Roy]
+
+  - title: Non-signaling PCPs as Algebraic Proofs, and Total Coefficients Lower Bounds for Sherali–Adams
+    with: [Zhengzhong Jin]
+
+  - title: Towards a Doubly Efficient IP = PSPACE
+    with: [Matthew M. Hong, Yael Tauman Kalai, Zoe Xi]
+    links:
+      ePrint: https://eprint.iacr.org/2026/1287
+      ECCC: https://eccc.weizmann.ac.il/report/2026/102
+      arXiv: https://arxiv.org/abs/2606.21799

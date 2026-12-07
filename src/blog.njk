@@ -1,0 +1,13 @@
+---
+layout: base.njk
+title: Blog
+permalink: /blog/
+description: Blog posts by Liyan Chen.
+---
+{% from "macros.njk" import postList %}
+<h1 class="section-title">Blog</h1>
+{% if collections.posts | length %}
+{{ postList(collections.posts | newest(1000)) }}
+{% else %}
+<div class="row"><p class="prose">No posts yet. Subscribe to the <a href="/feed.xml">RSS feed</a> to get the first one.</p></div>
+{% endif %}

@@ -1,0 +1,18 @@
+---
+layout: base.njk
+math: true
+---
+<article class="post">
+  <header class="row">
+    <p class="label"><time datetime="{{ page.date | isoDate }}">{{ page.date | longDate }}</time>{% if draft %}<br>Draft{% endif %}</p>
+    <div>
+      <h1>{{ title }}</h1>
+      {% if description %}<p class="lede">{{ description }}</p>{% endif %}
+    </div>
+  </header>
+  <div class="row">
+    <div class="prose">
+{{ content | safe }}
+    </div>
+  </div>
+</article>

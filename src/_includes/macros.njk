@@ -1,0 +1,29 @@
+{% macro paperList(papers, people) %}
+<ul class="entries">
+  {% for paper in papers %}
+  <li class="row">
+    <p class="label">{{ paper.venue }}</p>
+    <div>
+      <h3>{% if paper.links %}{% for name, url in paper.links %}{% if loop.first %}<a href="{{ url }}">{{ paper.title }}</a>{% endif %}{% endfor %}{% else %}{{ paper.title }}{% endif %}</h3>
+      {% if paper.subtitle %}<p class="subtitle">{{ paper.subtitle }}</p>{% endif %}
+      <p class="detail">with {{ paper.with | linkPeople(people) | safe }}</p>
+      {% if paper.links %}<p class="links">{% for name, url in paper.links %}<a href="{{ url }}">{{ name }}</a>{% endfor %}</p>{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro postList(posts) %}
+<ul class="entries">
+  {% for post in posts %}
+  <li class="row">
+    <p class="label"><time datetime="{{ post.date | isoDate }}">{{ post.date | shortDate }}</time></p>
+    <div>
+      <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+      {% if post.data.description %}<p class="detail">{{ post.data.description }}</p>{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}

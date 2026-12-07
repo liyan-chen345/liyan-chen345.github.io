@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} | {% endif %}{{ site.name }}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <meta property="og:title" content="{{ title or site.name }}">
+  <meta property="og:description" content="{{ description or site.description }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:type" content="{{ 'article' if layout == 'post.njk' else 'website' }}">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.name }}" href="/feed.xml">
+  <link rel="preload" href="/assets/fonts/LibertinusSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/LibertinusSerifDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  {% if math %}<link rel="stylesheet" href="/assets/math/Temml-Libertinus.css">{% endif %}
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="site-header">
+      {% if page.url == "/" %}<h1 class="site-name">{{ site.name }}</h1>
+      {% else %}<p class="site-name"><a href="/">{{ site.name }}</a></p>{% endif %}
+      <nav aria-label="Main">
+        <a href="/#publications">Works</a>
+        <a href="/#talks">Talks</a>
+        <a href="/blog/"{% if page.url == "/blog/" %} aria-current="page"{% endif %}>Blog</a>
+      </nav>
+    </header>
+    <main id="main">
+{{ content | safe }}
+    </main>
+    <footer class="site-footer">
+      <span>Last updated {{ builtOn | monthYear }}</span>
+      <a href="/feed.xml">RSS</a>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# LaTeX macros you can use in any post. Arguments are #1, #2, ...
+\poly: \mathsf{poly}
+\negl: \mathsf{negl}
+\polylog: \mathsf{polylog}
+\NP: \mathsf{NP}
+\IP: \mathsf{IP}
+\PSPACE: \mathsf{PSPACE}
+\bin: \{0,1\}
+\F: \mathbb{F}
+\E: \mathop{\mathbb{E}}
+\abs: \left|#1\mkern2mu\right|

@@ -1,0 +1,498 @@
+/* The site shares its typeface, blue and left-hand label column with the CV. */
+
+@font-face {
+  font-family: "Libertinus Serif";
+  src: url("fonts/LibertinusSerif-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libertinus Serif";
+  src: url("fonts/LibertinusSerif-Italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libertinus Serif";
+  src: url("fonts/LibertinusSerif-Semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libertinus Serif";
+  src: url("fonts/LibertinusSerif-SemiboldItalic.woff2") format("woff2");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libertinus Display";
+  src: url("fonts/LibertinusSerifDisplay-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --paper: #fff;
+  --ink: #000;
+  --subtle: #4a4a4a;
+  --accent: #2b4c7e;
+  --hair: #bbb;
+  --wash: #f1f4f9;
+
+  --label: 10.5rem;
+  --gap: 2.25rem;
+  --measure: 38rem;
+
+  --serif: "Libertinus Serif", Palatino, "Palatino Linotype", Georgia, serif;
+  --display: "Libertinus Display", "Libertinus Serif", Palatino, Georgia, serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131a26;
+    --ink: #e9edf3;
+    --subtle: #b0b9c7;
+    --accent: #9db9e4;
+    --hair: #445064;
+    --wash: #1c2534;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.1875rem/1.5 var(--serif);
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+a:hover {
+  text-decoration-color: currentColor;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: -100vw;
+}
+.skip:focus {
+  left: 1rem;
+  top: 0.5rem;
+}
+
+/* Page frame */
+
+.page {
+  max-width: calc(var(--label) + var(--gap) + var(--measure) + 3rem);
+  margin-inline: auto;
+  padding: 3.5rem 1.5rem 2.5rem;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-bottom: 0.8rem;
+  margin-bottom: 2.25rem;
+  border-bottom: 2px solid var(--accent);
+}
+.site-name {
+  font: 400 2rem/1 var(--display);
+}
+h1.site-name {
+  font-size: 3.5rem;
+  letter-spacing: -0.01em;
+}
+.site-name a {
+  color: inherit;
+  text-decoration: none;
+}
+.site-header nav {
+  display: flex;
+  gap: 1.6rem;
+}
+.site-header nav a {
+  text-decoration: none;
+}
+.site-header nav a:hover,
+.site-header nav a[aria-current] {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+}
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 4rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--hair);
+  color: var(--subtle);
+  font-size: 1rem;
+}
+
+/* Two columns: labels on the left, text on the right */
+
+.row {
+  display: grid;
+  grid-template-columns: var(--label) minmax(0, var(--measure));
+  column-gap: var(--gap);
+}
+.row > .prose {
+  grid-column: 2;
+}
+.label {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  line-height: 1.5625rem;
+}
+
+/* Section headings: small capitals running into a rule, as on the CV */
+
+h2,
+.section-title {
+  color: var(--accent);
+  font: 400 1.5rem/1.2 var(--serif);
+}
+main > section > h2,
+.heading > h2,
+.section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  margin: 3rem 0 1.3rem;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.04em;
+}
+main > section > h2::after,
+.heading > h2::after,
+.section-title::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid var(--hair);
+  translate: 0 -0.25em;
+}
+.section-title {
+  margin-top: 0;
+}
+/* A heading with a link at the end of its rule */
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.9rem;
+  margin: 3rem 0 1.3rem;
+}
+.heading > h2 {
+  flex: 1 1 14rem;
+  margin: 0;
+}
+.heading > a {
+  font-size: 1.0625rem;
+}
+section[id] {
+  scroll-margin-top: 1.5rem;
+}
+
+/* Introduction */
+
+.intro img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.intro figcaption {
+  margin-top: 0.4rem;
+  color: var(--subtle);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.intro figcaption a {
+  color: inherit;
+}
+.intro p {
+  margin-top: -0.3em;
+  text-wrap: pretty;
+}
+.intro p + p {
+  margin-top: 0.8em;
+}
+
+/* Papers, talks and post listings */
+
+.entries {
+  list-style: none;
+  padding: 0;
+}
+.entries > li + li {
+  margin-top: 1.3rem;
+}
+.entries h3 {
+  font: 600 1.1875rem/1.5625rem var(--serif);
+  text-wrap: balance;
+}
+.entries h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.entries h3 a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.subtitle {
+  font-style: italic;
+  line-height: 1.5625rem;
+}
+.detail {
+  color: var(--subtle);
+  line-height: 1.5625rem;
+}
+.detail a {
+  color: inherit;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.1rem;
+  font-size: 1.0625rem;
+  line-height: 1.5625rem;
+}
+
+/* Blog posts */
+
+.post > header {
+  margin-bottom: 2rem;
+}
+.post > header .label {
+  padding-top: 0.75rem;
+}
+.post h1 {
+  font: 400 2.625rem/1.12 var(--display);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.lede {
+  margin-top: 0.6rem;
+  color: var(--subtle);
+  font-size: 1.3125rem;
+  line-height: 1.4;
+}
+
+.prose {
+  hanging-punctuation: first;
+}
+.prose > * + *,
+.prose .env > * + *,
+.prose li > * + * {
+  margin-top: 1em;
+}
+.prose p {
+  text-wrap: pretty;
+}
+.prose h2 {
+  margin-top: 1.9em;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+.prose h3 {
+  margin-top: 1.6em;
+  font-weight: 600;
+  font-size: 1.1875rem;
+}
+.prose h2 + *,
+.prose h3 + * {
+  margin-top: 0.5em;
+}
+.prose ul,
+.prose ol {
+  margin-bottom: 0;
+  padding-left: 1.4em;
+}
+.prose li + li {
+  margin-top: 0.3em;
+}
+.prose blockquote {
+  margin-inline: 0;
+  padding-left: 1.2em;
+  border-left: 2px solid var(--hair);
+  color: var(--subtle);
+}
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--hair);
+}
+.prose table {
+  border-collapse: collapse;
+}
+.prose th,
+.prose td {
+  padding: 0.3em 0.9em 0.3em 0;
+  border-bottom: 1px solid var(--hair);
+  text-align: left;
+}
+.prose code,
+.prose pre {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.8125em;
+}
+.prose code {
+  padding: 0.1em 0.15em;
+  background: var(--wash);
+}
+.prose pre {
+  overflow-x: auto;
+  margin-bottom: 0;
+  padding: 0.9rem 1rem;
+  background: var(--wash);
+  line-height: 1.5;
+}
+.prose pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+
+/* Italic letters lean past their box; keep them clear of the next word. */
+.prose math:not(.tml-display) {
+  margin-right: 0.06em;
+}
+/* Wide formulas scroll inside the column instead of widening the page. */
+.prose math.tml-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.15em;
+}
+
+/* Theorems, definitions, proofs: the heading runs into the first paragraph. */
+.env-head,
+.env-head + p {
+  display: inline;
+}
+.env-head {
+  font-weight: 600;
+}
+.env-note {
+  font-weight: 400;
+}
+.prose .env-head + p {
+  margin-left: 0.3em;
+}
+.env-theorem,
+.env-lemma,
+.env-corollary,
+.env-proposition,
+.env-claim {
+  font-style: italic;
+}
+:is(.env-theorem, .env-lemma, .env-corollary, .env-proposition, .env-claim) .env-head {
+  font-style: normal;
+}
+.env-proof .env-head {
+  font-style: italic;
+  font-weight: 400;
+}
+.env-proof > :last-child::after {
+  content: "";
+  float: right;
+  width: 0.55em;
+  height: 0.65em;
+  margin-top: 0.45em;
+  background: var(--accent);
+}
+
+.footnotes-sep {
+  margin-top: 2.5rem;
+}
+.footnotes {
+  color: var(--subtle);
+  font-size: 1.0625rem;
+}
+.footnote-ref {
+  font-size: 0.75em;
+  line-height: 0;
+}
+.footnote-ref a,
+.footnote-backref {
+  text-decoration: none;
+}
+
+/* Phones and narrow windows */
+
+@media (max-width: 46rem) {
+  .page {
+    padding-top: 2rem;
+  }
+  h1.site-name {
+    font-size: 2.75rem;
+  }
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .row > .prose {
+    grid-column: 1;
+  }
+  .label:empty {
+    display: none;
+  }
+  .intro {
+    row-gap: 1.4rem;
+  }
+  .intro figure {
+    width: 9rem;
+  }
+  .post > header .label {
+    padding: 0 0 0.4rem;
+  }
+  .post h1 {
+    font-size: 2.125rem;
+  }
+}
+
+@media print {
+  .site-header nav,
+  .site-footer,
+  .skip {
+    display: none;
+  }
+}
